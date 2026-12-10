@@ -32,7 +32,7 @@
 
          prep
          {:doc  "Prepare Clojure dependencies"
-          :task (apply clojure "-X:deps prep :aliases '[:dev :test]'")}
+          :task (clojure "-X:deps prep :aliases '[:dev :test]'")}
 
          deps-tree
          {:doc  "Show dependency tree"
@@ -56,15 +56,15 @@
          {:doc     "Run CI checks: test, format check, and lint"
           :depends [test fmt:check lint]}
 
-         jar       {:override-builtin true
-                    :depends          [clean]
-                    :doc              "Build an jar"
-                    :task             (shell "clojure -T:build jar")}
+         jar     {:override-builtin true
+                  :depends          [clean]
+                  :doc              "Build an jar"
+                  :task             (shell "clojure -T:build jar")}
 
-         clean     {:override-builtin true
-                    :doc              "Clean build artifacts"
-                    :task             (shell "clojure -T:build clean")}
+         clean   {:override-builtin true
+                  :doc              "Clean build artifacts"
+                  :task             (shell "clojure -T:build clean")}
 
-         publish   {:doc     "Publish the clojure sdk libs to clojars"
-                    :depends [jar]
-                    :task    (publish-clojars/publish!)}}}
+         publish {:doc     "Publish the clojure sdk libs to clojars"
+                  :depends [jar]
+                  :task    (publish-clojars/publish!)}}}
